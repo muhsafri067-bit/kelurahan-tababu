@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Kelurahan Tababu</title>
+    <style>
+        /* CSS RESET & VARIABLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #0d5c3a;
+            --secondary-color: #27ae60;
+            --accent-color: #f39c12;
+            --bg-light: #f8f9fa;
+            --text-dark: #2c3e50;
+            --text-muted: #6c757d;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-menu a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent-color);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(rgba(13, 92, 58, 0.85), rgba(13, 92, 58, 0.85)), 
+                        url('https://via.placeholder.com/1500x600/0d5c3a/ffffff?text=Kelurahan+Tababu') center/cover no-repeat;
+            color: #fff;
+            text-align: center;
+            padding: 5rem 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* MAIN CONTENT LAYOUT */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 3rem auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin: 0.5rem auto 0;
+        }
+
+        /* CARD GRID SYSTEM */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* STATS SECTION */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-card {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        /* TABLE STYLING */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .data-table th, .data-table td {
+            padding: 0.8rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .data-table th {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #1a252f;
+            color: #fff;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #34495e;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION HEADER -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">KELURAHAN TABABU</div>
+            <ul class="nav-menu">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#profil">Profil</a></li>
+                <li><a href="#visi-misi">Visi & Misi</a></li>
+                <li><a href="#pelayanan">Pelayanan</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="beranda">
+        <h1>Selamat Datang di Portal Resmi Kelurahan Tababu</h1>
+        <p>Pusat Informasi, Pelayanan Publik, dan Transparansi Wilayah Kelurahan Tababu</p>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+
+        <!-- PROFIL & SEJARAH -->
+        <section id="profil" style="margin-bottom: 4rem;">
+            <h2 class="section-title">Profil Ringkas</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Gambaran Umum</h3>
+                    <p>Kelurahan Tababu merupakan salah satu wilayah administratif yang berkomitmen untuk meningkatkan kesejahteraan masyarakat melalui tata kelola pemerintahan yang transparan, akuntabel, dan berorientasi pada pelayanan publik.</p>
+                </div>
+                <div class="card">
+                    <h3>Batas Wilayah</h3>
+                    <p>
+                        <strong>Utara:</strong> [Batas Wilayah Utara]<br>
+                        <strong>Selatan:</strong> [Batas Wilayah Selatan]<br>
+                        <strong>Timur:</strong> [Batas Wilayah Timur]<br>
+                        <strong>Barat:</strong> [Batas Wilayah Barat]
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>Potensi Wilayah</h3>
+                    <p>Kelurahan Tababu memiliki berbagai potensi ekonomi dan sosial, termasuk pengembangan sektor UMKM lokal, perdagangan, serta partisipasi aktif masyarakat dalam kegiatan kemasyarakatan.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISI DAN MISI -->
+        <section id="visi-misi" style="margin-bottom: 4rem;">
+            <h2 class="section-title">Visi & Misi</h2>
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <h3 style="text-align: center;">Visi</h3>
+                <p style="text-align: center; font-size: 1.1rem; font-style: italic;">
+                    "Mewujudkan Kelurahan Tababu yang Maju, Sejahtera, Mandiri, dan Melayani secara Profesional."
+                </p>
+            </div>
+            <div class="card">
+                <h3>Misi</h3>
+                <ol style="margin-left: 1.5rem;">
+                    <li>Meningkatkan kualitas pelayanan administrasi kependudukan yang cepat dan transparan.</li>
+                    <li>Mendorong pemberdayaan ekonomi masyarakat berbasis potensi lokal dan UMKM.</li>
+                    <li>Meningkatkan kualitas sarana dan prasarana lingkungan permukiman.</li>
+                    <li>Memperkuat koordinasi dan partisipasi masyarakat dalam pembangunan daerah.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- DEMOGRAFI & STATISTIK -->
+        <section style="margin-bottom: 4rem;">
+            <h2 class="section-title">Data Demografi</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">1.250+</div>
+                    <div>Total Penduduk</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">350+</div>
+                    <div>Kepala Keluarga</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4</div>
+                    <div>Lingkungan/RT</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div>Pelayanan Terintegrasi</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LAYANAN PUBLIK -->
+        <section id="pelayanan" style="margin-bottom: 4rem;">
+            <h2 class="section-title">Layanan Administrasi</h2>
+            <p style="text-align: center; margin-bottom: 1rem;">Berikut adalah beberapa layanan surat keterangan yang disediakan di Kantor Kelurahan Tababu:</p>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Jenis Layanan</th>
+                        <th>Persyaratan Utama</th>
+                        <th>Waktu Proses</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Surat Keterangan Usaha (SKU)</td>
+                        <td>KTP, KK, Pengantar RT/RW</td>
+                        <td>1 Hari Kerja</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Surat Keterangan Tidak Mampu (SKTM)</td>
+                        <td>KTP, KK, Pengantar RT/RW, Pernyataan Tidak Mampu</td>
+                        <td>1 Hari Kerja</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Surat Keterangan Domisili</td>
+                        <td>KTP, KK, Pengantar RT/RW</td>
+                        <td>1 Hari Kerja</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Pengurusan Pengantar Nikah</td>
+                        <td>KTP, KK, Pasfoto, Pengantar RT/RW</td>
+                        <td>1-2 Hari Kerja</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </div>
+
+    <!-- FOOTER & KONTAK -->
+    <footer id="kontak">
+        <div class="footer-container">
+            <div>
+                <h3>Kantor Kelurahan Tababu</h3>
+                <p>Alamat: Jl. Poros Utama Kelurahan Tababu</p>
+                <p>Kode Pos: [Kode Pos Wilayah]</p>
+            </div>
+            <div>
+                <h3>Kontak Resmi</h3>
+                <p>Telepon / WA: 0812-XXXX-XXXX</p>
+                <p>Email: kelurahan.tababu@domain.id</p>
+            </div>
+            <div>
+                <h3>Jam Operasional</h3>
+                <p>Senin - Kamis: 08.00 - 16.00 WITA</p>
+                <p>Jumat: 08.00 - 16.30 WITA</p>
+                <p>Sabtu - Minggu: Libur</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Pemerintah Kelurahan Tababu. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
